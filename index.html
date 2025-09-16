@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator</title>
+    <link rel="shortcut icon" href="./assets/images.jpeg" type="image/x-icon">
+    <!-- bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <!-- css -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container d-flex justify-content-center align-items-center">
+      <div
+        class="megaParent d-flex justify-content-center align-items-center mt-5"
+      >
+        <div class="parentDiv">
+          <h2>BMI CALCULATOR</h2>
+
+          <label for="">AGE:</label><br />
+          <input id="ageInp" placeholder="ENTER YOUR AGE" type="number" />
+          <br />
+
+          <label for="">GENDER:</label><br />
+          <select class="dropdown" id="GENDER" name="GENDER">
+            <option value="">SELECT GENDER HERE</option>
+            <option value="male">MALE</option>
+            <option value="female">FEMALE</option>
+            <option value="other">OTHERS</option>
+          </select>
+
+          <br />
+          <label for="">HEIGHT:</label><br />
+          <input id="heightValue" placeholder="ENTER YOUR HEIGHT IN CM" type="number" />
+          <br />
+
+          <label for="">WEIGHT:</label><br />
+          <input id="WeightValue" placeholder="ENTER YOUR WEIGHT IN KG" type="number" />
+
+          <br />
+          <div class="d-flex justify-content-center">
+            <button onclick="bmicalculator()" type="button" class="button1 btn">CALCULATE BMI</button>
+          </div>
+
+          <div id="outputdiv">
+             <h3 id="h3out" class="text-center mt-5"></h3>
+          <p class="parasOutput" id="genderPara"></p>
+          <p class="parasOutput" id="agePara"></p>
+          <p class="parasOutput" id="heightOut"></p>
+          <p class="parasOutput" id="weightPara"></p>
+          <p class="parasOutput" id="bmiOutput"></p>
+
+          </div>
+
+
+         
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const bmicalculator=()=>{
+
+        let height =Number(heightValue.value) /100;
+        let weight = Number(WeightValue.value)
+        let bmiValue= weight/(height*height);
+        console.log(bmiValue)
+           let category;
+    if (bmiValue < 20) {
+        category="Under Weight"
+    } else if (bmiValue >= 19 && bmiValue <= 30) {
+        category = "Normal weight";
+    } else if (bmiValue >= 35 && bmiValue <= 40) {
+        category = "Overweight";
+    } else {
+        category = "Obese";
+    }
+    outputdiv.style.display = "block";
+    outputdiv.style.backgroundColor="#8CFA32"
+    h3out.innerHTML="Output"
+    genderPara.innerHTML=`Gender: ${gender.value}`
+    agePara.innerHTML=`Age: ${ageInp.value}`
+    heightOut.innerHTML=`Height: ${heightValue.value}cm`
+    weightPara.innerHTML=`Weight: ${WeightValue.value}Kg`
+    bmiOutput.innerHTML = `Result: ${category}`
+
+
+    }
+
+  </script>
+</html>
